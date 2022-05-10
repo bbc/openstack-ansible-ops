@@ -282,6 +282,12 @@ filebeat_prospectors:
       - /var/log/elasticsearch/*.log
     tags:
       - beats
+  - type: journald
+    enabled: "{{ filebeat_journald_enabled | default(false) }}"
+    paths:
+      - /var/log/journal
+    tags:
+      - journal
 
 filebeat_ilm_policy_name: "filebeat-{{ beat_version }}"
 filebeat_ilm_policy_template: "filebeat-{{ beat_version }}"
