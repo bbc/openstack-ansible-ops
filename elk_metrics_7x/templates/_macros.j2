@@ -323,7 +323,7 @@ setup.dashboards.enabled: false
 # These settings can be adjusted to load your own template or overwrite existing ones.
 
 # Set to false to disable template loading.
-setup.template.enabled: {{ (host == data_nodes[0]) | default(false) | lower }}
+setup.template.enabled: {{ host == data_nodes[0] | default(false) | lower }}
 
 # Select the kind of index template. From Elasticsearch 7.8, it is possible to
 # use component templates. Available options: legacy, component, index.
@@ -360,7 +360,7 @@ setup.template.fields: "${path.config}/fields.yml"
 # Overwrite existing template
 # Do not enable this option for more than one instance of {{ beat_name }} as it might
 # overload your Elasticsearch with too many update requests.
-setup.template.overwrite: {{ (host == data_nodes[0]) | default(false) | lower }}
+setup.template.overwrite: {{ host == data_nodes[0] | default(false) | lower }}
 
 {% set shards = elasticsearch_beat_settings.shard_count | int %}
 # Elasticsearch template settings
