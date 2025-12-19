@@ -27,6 +27,20 @@
           - min
       when: osa_gather_facts | default(True)
 
+    - name: ensure python3 virtualenv is present
+      ansible.builtin.package:
+        name:
+          - python3-venv
+          - python3-setuptools
+      when: ansible_facts['os_family'] == 'Debian'
+
+    - name: ensure ansible target venv is present
+      ansible.builtin.pip:
+        name:
+          - packaging
+        virtualenv_command: "python3 -m venv"
+        virtualenv: "{{ ansible_collection_kubernetes_target_venv }}"
+      when: ansible_collection_kubernetes_target_venv is defined
 
 - name: Create and configure k8s container
   hosts: k8s_all
@@ -101,6 +115,7 @@
   vars:
     k8s_node_labels:
       openstack-control-plane: enabled
+    ansible_python_interpreter: "{{ ansible_collection_kubernetes_target_venv ~ '/bin/python' }}"
   roles:
       - role: "vexxhost.containers.containerd"
       - role: "vexxhost.kubernetes.kubernetes"
@@ -129,6 +144,7 @@
       {{
          (inventory_hostname == ((groups['k8s_all'] | select('in', ansible_play_hosts)) | first)) | bool
       }}
+    ansible_python_interpreter: "{{ ansible_collection_kubernetes_target_venv ~ '/bin/python' }}"
   tasks:
     - name: Including cert manager role
       ansible.builtin.include_role:
