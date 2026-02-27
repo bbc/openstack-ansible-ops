@@ -131,6 +131,10 @@
             metadata:
               name: "{{ inventory_hostname | lower }}"
               labels: "{{ k8s_node_labels }}"
+
+      - name: Prompt to continue
+        ansible.builtin.pause:
+          prompt: "Please enter when ready to proceed with upgrading the next node"
   tags:
     - k8s
     - k8s-install
