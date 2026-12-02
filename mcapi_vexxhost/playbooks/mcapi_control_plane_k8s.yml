@@ -38,6 +38,7 @@
       ansible.builtin.pip:
         name:
           - packaging
+          - kubernetes
         virtualenv_command: "python3 -m venv"
         virtualenv: "{{ ansible_collection_kubernetes_target_venv }}"
       when: ansible_collection_kubernetes_target_venv is defined
